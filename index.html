@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>5조 3교대 근무표</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#172b43;font:16px system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px 14px 40px}header{background:#122b46;color:#fff;border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1,h2,p{margin:0}h1{font-size:clamp(23px,5vw,34px)}header p{margin-top:7px;color:#c2d4e8}button,textarea,input{font:inherit}button{cursor:pointer;background:#fff;border:1px solid #cbd8e6;border-radius:10px;color:#172b43;padding:8px 12px}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #177c9d;outline-offset:2px}.primary{background:#076780;color:white;border-color:#076780}.layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:16px;margin-top:16px}.panel{background:white;border:1px solid #dbe4ee;border-radius:18px;overflow:hidden}.toolbar{padding:14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}.toolbar h2{font-size:21px}.toolbar button{font-size:14px}.filters{display:flex;gap:5px;padding:0 14px 14px;flex-wrap:wrap}.filters button{padding:5px 10px;font-size:14px}.filters [aria-pressed=true]{background:#122b46;color:white}.grid,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.week span{text-align:center;background:#f0f5fa;padding:7px 0;font-size:14px}.day{min-width:0;border:0;border-top:1px solid #e1e8f0;border-right:1px solid #e1e8f0;border-radius:0;text-align:left;padding:5px;min-height:116px;display:flex;flex-direction:column;gap:3px}.day:nth-child(7n){border-right:0}.day.out{background:#f6f8fb;color:#64768a}.day[aria-pressed=true]{background:#e6f6fc;box-shadow:inset 0 0 0 2px #147b97}.date{font-weight:750;font-size:15px}.tag{display:block;border-radius:5px;padding:2px 4px;font-size:13px;line-height:1.15;width:100%}.work{background:#edf0f3;color:#424b57}.rest{background:#ffe5e7;color:#a51c30}.detail{padding:16px;align-self:start}.detail h2{font-size:19px;margin-bottom:10px}.row{padding:10px 0;border-top:1px solid #e3eaf2;overflow-wrap:anywhere}.row p{font-size:14px;margin-top:5px;color:#46576c}.row .tag{display:inline;width:auto;font-size:14px;padding:4px 7px}dialog{border:1px solid #dbe4ee;border-radius:18px;width:min(95%,480px);padding:20px;color:inherit;max-height:90dvh}dialog::backdrop{background:#11294199}label{display:block;margin:10px 0;font-weight:700}.form-field{display:block;width:100%;min-width:0;border:1px solid #aabdd0;border-radius:8px;margin-top:4px;padding:8px;font:inherit;background:white;color:inherit}.header-actions,.trip-dates{display:flex;gap:8px;flex-wrap:wrap}.trip-dates label{flex:1 1 145px;min-width:0}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}fieldset{border:1px solid #dbe4ee;border-radius:10px;margin:8px 0;padding:8px;min-width:0}.trip-entry{display:flex;align-items:center;justify-content:space-between;gap:8px}.trip-entry span{overflow-wrap:anywhere}.actions{display:flex;justify-content:flex-end;gap:8px}.hint{font-size:14px;color:#53677e;margin:8px 0}@media(max-width:760px){.layout{grid-template-columns:1fr}.day{min-height:103px;padding:4px 2px}.tag{font-size:12px;padding:2px}main{padding:12px 8px 24px}}
+.trip-member-group{display:flex;flex-wrap:wrap;gap:5px}.trip-member-group button{font-size:14px}.trip-member-group button[aria-pressed=true]{background:#e5e8ec;border-color:#778497}.team-names{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.member-away{background:#dfe3e8;border-radius:4px;padding:2px 5px;font-size:14px}.default-locked{background:#eef3f8}.model-993{color:#1459aa}.model-994{color:#a42639}.model-other{color:#141414}.model-chip{border-radius:5px;padding:2px 5px;background:#f3f5f7;font-size:14px}.model-993.model-chip{background:#e7f1ff}.model-994.model-chip{background:#fdecef}.trip-member-group button:disabled{cursor:default;color:#596576;background:#eef0f2}.model-options{display:flex;gap:10px;flex-wrap:wrap}.model-options label{margin:4px 0;font-size:14px}
+.day .tag{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;column-gap:.18em;row-gap:0;text-align:center}
+.day .tag span{white-space:nowrap}
+@media(max-width:440px){.day{padding-inline:1px}.day .tag{padding-inline:0}}
+.modes{display:flex;gap:6px;margin-top:14px}.modes [aria-pressed=true]{background:#122b46;color:white}.holiday,.trip-calendar .week span:first-child,.trip-calendar .week span:last-child{color:#ad2335}.traveler{font-size:13px;line-height:1.25;overflow-wrap:anywhere}.person-red{color:#ac2536}.person-blue{color:#1459aa}.person-green{color:#197044}.person-default{color:#222}.filters[hidden]{display:none}
+.trip-calendar .day{gap:1px}
+.trip-calendar .day .traveler,.trip-extra{display:block;font-size:12px;line-height:1.3}
+.trip-calendar .day .traveler{word-break:keep-all}
+.trip-extra{color:#46576c}
+.trip-calendar .detail .traveler{font-size:16px}
+.fixed-controls{position:sticky;top:0;z-index:5;padding:4px 0 8px;background:#eef3f8}
+.fixed-controls .modes{margin-top:8px}
+.model-chip.person-red{background:#fdecef}
+.model-chip.person-blue{background:#e7f1ff}
+.model-chip.person-green{background:#e5f4eb}
+@media(max-width:760px){
+  .fixed-controls header{padding:10px 12px;gap:7px;border-radius:12px}
+  .fixed-controls header h1{font-size:20px}
+  .fixed-controls header p{display:none}
+  .fixed-controls .header-actions{gap:4px}
+  .fixed-controls .header-actions button{font-size:14px;padding:6px 8px}
+}
+@media(max-height:450px){.fixed-controls{max-height:54dvh;overflow-y:auto}}
+
+dialog{scroll-padding-top:110px}
+.dialog-controls{position:sticky;top:-20px;z-index:2;background:#fff;padding:12px 0 8px;border-bottom:1px solid #e3eaf2}
+.dialog-controls .actions{margin-top:6px}
+.dialog-controls [role="status"]:empty{margin:0}
+.grid .day{text-align:center}.grid .day .date,.grid .day .traveler,.grid .day .trip-extra{width:100%;text-align:center}.day-edit-row{display:flex;gap:6px;align-items:center;margin:6px 0}.day-edit-row input{margin:0}.day-edit-row button{flex-shrink:0}
+.date-heading{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;min-height:24px}
+.grid .day .date-heading .date{width:auto;flex-shrink:0}
+.event-label{font-size:10px;font-weight:400;line-height:1.1;color:#51476c;white-space:nowrap}
+.event-long{font-size:8px;display:flex;flex-direction:column}
+.event-form{margin:8px 0 14px;padding-bottom:12px;border-bottom:1px solid #e3eaf2}
+.event-form button{margin-right:6px}
+
+.fixed-controls{padding-bottom:0}
+.calendar-controls{width:calc(100% - 301px);background:#fff;margin-top:12px;border:1px solid #dbe4ee;border-radius:14px 14px 0 0;overflow:hidden}
+.layout{margin-top:0}
+.layout>.panel:first-child{border-radius:0 0 18px 18px}
+@media(max-width:760px){.calendar-controls{width:100%}.calendar-controls .toolbar{padding:8px}.calendar-controls .filters{padding-bottom:8px}}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.modes button{width:100%;min-height:44px;padding:8px 4px;font-size:14px}
+[hidden]{display:none!important}
+#planPanel{margin-top:16px}
+#planPanel p{margin:12px 0}
+
+.planning-fields{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.planning-fields label{flex:1 1 150px}
+.planning-table{width:100%;border-collapse:collapse;font-size:14px}
+.planning-table td,.planning-table th{padding:8px 6px;text-align:left;border-bottom:1px solid #e3eaf2}
+.planning-section{margin-top:20px;padding-top:16px;border-top:1px solid #dbe4ee}
+button:disabled{opacity:.5;cursor:default}
+</style></head><body><main>
+<div class="fixed-controls"><header><div><h1>5조 3교대 근무표</h1><p>날짜를 눌러 근무자 명단을 확인하세요.</p></div><div class="header-actions"><button id="edit">명단</button><button id="trips">출장</button><button id="models">모델</button><button id="copyRaw">복사</button><button id="pasteRaw">붙이기</button><button id="shareRaw">공유</button><span id="copyStatus" role="status"></span></div></header><nav class="modes" aria-label="달력 모드"><button id="shiftMode">교대달력</button><button id="tripMode">출장 일정</button><button id="planMode">출장계획수립</button></nav><div class="calendar-controls"><div class="toolbar"><button id="prev">이전 달</button><h2 id="month"></h2><div><button id="today">오늘</button> <button id="next">다음 달</button></div></div>
+<div class="filters" id="filters" aria-label="표시할 조"></div>
+<div class="week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+</div></div>
+<div class="layout"><section class="panel" aria-label="월간 근무 달력">
+<div class="grid" id="grid"></div></section><section class="panel detail" id="detail" aria-label="선택한 날짜 배치"></section></div>
+<section id="planPanel" class="panel detail" hidden aria-label="출장계획수립"></section></main><dialog id="editor"><form id="roster"><div class="dialog-controls"><h2>조별 명단 편집</h2><div class="actions"><button type="button" id="cancel">닫기</button><button class="primary" type="submit">저장</button></div><p class="hint" id="saveStatus" role="status"></p></div><p class="hint">조별로 이름 칸을 추가·삭제할 수 있습니다. 삭제 후 저장하면 해당 인원의 담당 모델과 출장 기록도 삭제됩니다.</p><div id="fields"></div><h2>단부제</h2><p class="hint">색상별로 이름을 수정하거나 칸을 추가·삭제하세요. 삭제한 인원의 출장 기록도 저장 시 삭제됩니다.</p><div id="dayFields"></div></form></dialog>
+<dialog id="tripEditor"><form id="tripForm">
+<div class="dialog-controls"><h2>출장 관리</h2><div class="actions"><button type="button" id="closeTrips">닫기</button><button class="primary" id="addTrip" type="submit">출장 등록</button></div><p class="hint" id="tripStatus" role="status"></p></div><p class="hint">시작일과 종료일을 포함해 출장 기간의 근무 명단에서 제외합니다.</p>
+<div id="tripMembers" aria-label="출장자 선택"></div>
+<div class="trip-dates"><label>시작일<input class="form-field" id="tripStart" type="date" required></label><label>종료일<input class="form-field" id="tripEnd" type="date" required></label></div>
+
+
+<div id="tripList"></div>
+</form></dialog>
+<dialog id="modelEditor"><form id="modelForm">
+<div class="dialog-controls"><h2>담당 모델 지정</h2><div class="actions"><button type="button" id="closeModels">닫기</button><button class="primary" id="saveModel" type="submit">모델 저장</button></div><p class="hint" id="modelStatus" role="status"></p></div><p class="hint">모델을 고른 뒤 이름을 눌러 저장하세요. 지정은 바꿀 때까지 적용되며, 출장 기간에는 출장으로 표시됩니다.</p>
+<fieldset><legend>담당 모델</legend><div class="model-options" id="modelOptions"></div></fieldset>
+<div id="modelMembers" aria-label="담당자 선택"></div>
+
+
+</form></dialog>
+<dialog id="rawDialog"><div class="dialog-controls"><h2>로우데이타 복사하기</h2><div class="actions"><button id="closeRaw">닫기</button></div></div><p class="hint">아래 내용을 전체 선택해 복사한 뒤 카톡 등으로 보내세요. 받은 사람은 근무표의 붙이기에서 적용하면 됩니다.</p><textarea id="rawText" class="form-field" rows="12" readonly aria-label="근무표 원본 데이터"></textarea></dialog>
+<dialog id="pasteDialog"><form id="pasteForm"><div class="dialog-controls"><h2>데이터 붙이기</h2><div class="actions"><button type="button" id="closePaste">닫기</button><button type="submit" class="primary">적용</button></div><p id="pasteStatus" class="hint" role="status"></p></div>
+<p class="hint">받은 로우데이터를 붙여넣고 적용하세요. 현재 명단·담당 모델·출장 일정 전체가 받은 데이터로 교체됩니다.</p>
+<label for="pasteText">받은 데이터</label><textarea class="form-field" id="pasteText" rows="12" required></textarea></form></dialog>
+<dialog id="eventDialog" aria-label="날짜별 이벤트 입력"></dialog>
+<script>
+const teams = ['A','B','C','D','E'];
+const shifts = {M:['오전','work'], P:['오후','work'], N:['야간','work'], R:['휴무','rest']};
+// Each row is ordered A through E, starting on December 1, 2026.
+const rotation = [
+  'NRRMP','NMRRP','RMNRP','RMNPR','RMNPR',
+  'MRNPR','MRRPN','MPRRN','MPRRN','RPMRN',
+  'RPMNR','PRMNR','PRMNR','PRRNM','PNRRM',
+  'RNPRM','RNPRM','RNPMR','NRPMR','NRRMP'
+];
+const dayMs = 86400000;
+const anchor = Date.UTC(2026,11,1);
+function shiftFor(date, team) {
+  const offset = (date.getTime() - anchor) / dayMs;
+  return shifts[rotation[((offset % rotation.length) + rotation.length) % rotation.length][team]];
+}
+function localToday() {
+  const current = new Date();
+  return new Date(Date.UTC(current.getFullYear(),current.getMonth(),current.getDate()));
+}
+function dateAt(year, month, day) { return new Date(Date.UTC(year,month,day)); }
+const byId = id => document.getElementById(id);
+const storageKey = 'shift-roster-5team-v1';
+
+const fixedRoster = [
+  ['이종철','김상문','원동수','박종욱'],
+  ['성정용','정완섭','김경민','우정원'],
+  ['신현욱','김종명','지의선','조세훈'],
+  ['이승호','강민우','박현석','전원진'],
+  ['강연재','윤정원','윤영진','']
+];
+const initialModels = [
+  {team:0, D993:['이종철','원동수'], D994:['김상문','박종욱']},
+  {team:1, D993:['성정용','정완섭'], D994:['김경민']},
+  {team:2, D993:['신현욱','지의선'], D994:['김종명','조세훈']},
+  {team:3, D993:['박현석','전원진'], D994:['이승호','강민우']},
+  {team:4, D993:['강연재','윤정원'], D994:['윤영진']}
+];
+const modelPresetVersion = 4;
+let dayStaff = ['김정복','김인욱','강비찬','권성준','신현섭','유병민','권순하','장동현','곽경호','김도영','김보군'];
+let staffColors = {김정복:'red',김인욱:'blue',신현섭:'blue',곽경호:'blue',유병민:'blue',김도영:'blue',장동현:'blue',강비찬:'green',권성준:'green',김보군:'green'};
+const dayTeam = teams.length;
+function teamLabel(team) { return team === dayTeam ? '단부제' : teams[team]+'조'; }
+const rosterVersion = 2;
+let names = fixedRoster.map(team => [...team]);
+let trips = [];
+let events = {};
+let modelAssignments = [];
+let restrictions = [
+  {team:1,name:'성정용',start:'',end:''},
+  {team:1,name:'우정원',start:'',end:''},
+  {team:5,name:'권순하',start:'',end:''},
+  {team:1,name:'정완섭',start:'',end:''},
+  {team:3,name:'박현석',start:'',end:''}
+];
+const models = {'D993':'model-993', 'D994':'model-994', '기타':'model-other'};
+let addBMember = true;
+let applyInitialModels = true;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(saved?.restrictions)) restrictions = saved.restrictions;
+  if (saved?.events && typeof saved.events === 'object' && !Array.isArray(saved.events)) {
+    events = Object.fromEntries(Object.entries(saved.events).filter(([date,text]) =>
+      validEventDate(date) && typeof text === 'string' && [...text].length <= 8));
+  }
+  if (Array.isArray(saved?.dayPeople) && saved.dayPeople.every(p =>
+      typeof p.name === 'string' && ['red','blue','default','green'].includes(p.color))) {
+    dayStaff = saved.dayPeople.map(p => p.name);
+    staffColors = Object.fromEntries(saved.dayPeople.map(p => [p.name,p.color]));
+  }
+  addBMember = !saved?.bMemberAdded;
+  applyInitialModels = saved?.modelPresetVersion !== modelPresetVersion;
+  const roster = saved?.rosterVersion === rosterVersion ? saved.names : null;
+  if (Array.isArray(roster) && roster.length === teams.length &&
+      roster.every(team => Array.isArray(team) && team.every(name => typeof name === 'string'))) {
+    names = roster.map(team => [...team]);
+  }
+  if (Array.isArray(saved?.trips)) trips = alignMembers(saved.trips,names);
+  if (Array.isArray(saved?.modelAssignments)) {
+    modelAssignments = alignMembers(saved.modelAssignments,names);
+  }
+} catch {}
+if (applyInitialModels) {
+  const tripDefaults = [
+    [2,'신현욱','2026-11-23','2026-12-11'],
+    [3,'박현석','2026-11-23','2026-12-11'],
+    [4,'윤영진','2026-11-23','2026-12-11'],
+    [0,'이종철','2026-12-11','2026-12-30'],
+    [3,'전원진','2026-12-11','2026-12-30']
+  ];
+  for (const [team,name,start,end] of tripDefaults) {
+    const slot = names[team].indexOf(name);
+    if (slot >= 0 && !trips.some(t => t.team === team && t.name === name && t.start === start && t.end === end)) {
+      trips.push({team,slot,name,start,end});
+    }
+  }
+  for (const {team,D993,D994} of initialModels) {
+    for (const [model,people] of Object.entries({D993,D994})) {
+      for (const name of people) {
+        const slot = names[team].indexOf(name);
+        if (slot >= 0) modelAssignments.push({team,slot,name,model});
+      }
+    }
+  }
+}
+if (addBMember) {
+  if (!names[1].includes('우정원')) {
+    const slot = Array.from({length:4},(_,i)=>i).find(i=>!names[1][i]);
+    if (slot !== undefined) names[1][slot] = '우정원';
+  }
+  const slot = names[1].indexOf('우정원');
+  if (slot >= 0) modelAssignments.push({team:1,slot,name:'우정원',model:'D994'});
+}
+let tripMode = false;
+let planning = false;
+if (applyInitialModels) {
+  trips = [
+    [0,0,'이종철','2026-12-11','2026-12-30'],
+    [3,3,'전원진','2026-12-11','2026-12-30'],
+    [2,0,'신현욱','2026-11-23','2026-12-10'],
+    [3,2,'박현석','2026-11-23','2026-12-10'],
+    [4,2,'윤영진','2026-11-23','2026-12-10'],
+    [5,9,'김도영','2026-11-23','2026-12-10'],
+    [5,5,'유병민','2026-12-14','2026-12-30'],
+    [0,2,'원동수','2027-01-06','2027-02-04'],
+    [2,2,'지의선','2027-01-06','2027-02-04'],
+    [5,3,'권성준','2027-01-06','2027-02-04'],
+    [0,1,'김상문','2027-02-11','2027-03-05'],
+    [3,0,'이승호','2027-02-11','2027-03-05'],
+    [5,2,'강비찬','2027-02-11','2027-03-05']
+  ].map(([team,slot,name,start,end])=>({team,slot,name,start,end}));
+}
+let selected = localToday();
+let month = selected.getUTCMonth();
+let year = selected.getUTCFullYear();
+let filter = -1;
+const weekday = ['일','월','화','수','목','금','토'];
+function label(date) {
+  return (date.getUTCMonth()+1) + '월 ' + date.getUTCDate() + '일 (' + weekday[date.getUTCDay()] + ')';
+}
+function element(tag, className, content) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+function alignMembers(records, roster) {
+  return records.flatMap(record => {
+    const team = record.team === dayTeam ? dayStaff : roster[record.team];
+    if (!team || !record.name) return [];
+    if (team[record.slot] === record.name) return [record];
+    const matches = team.flatMap((name, slot) => name === record.name ? [slot] : []);
+    return matches.length === 1 ? [{...record,slot:matches[0]}] : [];
+  });
+}
+function dateKey(date) { return date.toISOString().slice(0,10); }
+function teamOnDate(team, date) {
+  const day = dateKey(date);
+  return names[team].flatMap((name, slot) => {
+    if (!name) return [];
+    const applies = record => record.team === team && record.slot === slot &&
+      record.name === name && record.start <= day && day <= record.end;
+    const away = trips.some(applies);
+    const assigned = modelAssignments.findLast(record => record.team === team &&
+      record.slot === slot && record.name === name)?.model;
+    const model = away ? '' : assigned || '기타';
+    return [{name, slot, away, model}];
+  });
+}
+function saveRoster(updatedNames, updatedTrips, status, updatedModels = modelAssignments, updatedPeople = dayStaff.map(name => ({name,color:staffColors[name] || 'default'})), updatedEvents = events, updatedRestrictions = restrictions) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({bMemberAdded:true, rosterVersion, modelPresetVersion, names: updatedNames, trips: updatedTrips, modelAssignments: updatedModels, dayPeople:updatedPeople, events:updatedEvents, restrictions:updatedRestrictions}));
+  } catch {
+    status.textContent = '브라우저에서 저장이 차단되었습니다. 저장 권한을 확인해 주세요.';
+    return false;
+  }
+  planDraft = [];
+  restrictions = updatedRestrictions;
+  events = updatedEvents;
+  names = updatedNames;
+  trips = updatedTrips;
+  modelAssignments = updatedModels;
+  dayStaff = updatedPeople.map(p => p.name);
+  staffColors = Object.fromEntries(updatedPeople.map(p => [p.name,p.color]));
+  render();
+  return true;
+}
+function modelPriority(member) {
+  return member.away ? -1 : ['D993','D994','기타'].indexOf(member.model);
+}
+const annualHolidays = {'01-01':'신정','03-01':'삼일절','05-01':'노동절','05-05':'어린이날','06-06':'현충일','07-17':'제헌절','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'};
+const specialHolidays = {
+  2026:{'02-16':'설 연휴','02-17':'설날','02-18':'설 연휴','03-02':'대체공휴일','05-24':'부처님오신날','05-25':'대체공휴일','06-03':'전국동시지방선거','08-17':'대체공휴일','09-24':'추석 연휴','09-25':'추석','09-26':'추석 연휴','10-05':'대체공휴일'},
+  2027:{'02-06':'설 연휴','02-07':'설날','02-08':'설 연휴','02-09':'대체공휴일','05-03':'대체공휴일','05-13':'부처님오신날','07-19':'대체공휴일','08-16':'대체공휴일','09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-04':'대체공휴일','10-11':'대체공휴일','12-27':'대체공휴일'}
+};
+function holidayFor(date) {
+  const yearData = specialHolidays[date.getUTCFullYear()];
+  const key = dateKey(date).slice(5);
+  return yearData && (yearData[key] || annualHolidays[key]);
+}
+function travelersOn(date) {
+  const day = dateKey(date);
+  const active = new Map();
+  for (const trip of trips) {
+    if (trip.start <= day && day <= trip.end) active.set(trip.team+'-'+trip.slot,trip);
+  }
+  const order = ['red','blue','default','green'];
+  return [...active.values()].sort((a,b) => {
+    const color = person => person.team === dayTeam ? staffColors[person.name] || 'default' : 'default';
+    return order.indexOf(color(a)) - order.indexOf(color(b));
+  });
+}
+function travelerClass(person) {
+  return 'traveler person-'+(person.team === dayTeam && staffColors[person.name] || 'default');
+}
+for (const [id,value] of [['shiftMode',false],['tripMode',true]]) {
+  byId(id).onclick = () => { planning = false; tripMode = value; render(); };
+}
+function validEventDate(date) {
+  return typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date;
+}
+function dateHeading(date,red = false) {
+  const heading = element('span','date-heading');
+  heading.append(element('span','date'+(red ? ' holiday' : ''),date.getUTCDate()));
+  const title = events[dateKey(date)];
+  if (title) {
+    const letters = [...title];
+    const annotation = element('span','event-label'+(letters.length > 3 ? ' event-long' : ''));
+    if (letters.length > 3) {
+      annotation.append(element('span','','('+letters.slice(0,4).join('')),
+        element('span','',letters.slice(4).join('')+')'));
+      if (letters.length === 4) {
+        annotation.replaceChildren(element('span','','('+letters.slice(0,2).join('')),
+          element('span','',letters.slice(2).join('')+')'));
+      }
+    } else annotation.textContent = '('+title+')';
+    heading.append(annotation);
+  }
+  return heading;
+}
+function eventForm() {
+  const form = element('form','event-form');
+  const label = element('label','','이벤트 · '+labelDate());
+  const input = element('input','form-field');
+  input.id = 'eventInput';
+  input.value = events[dateKey(selected)] || '';
+  input.placeholder = '최대 8글자';
+  label.append(input);
+  const status = element('p','hint');
+  status.setAttribute('role','status');
+  const save = element('button','primary','저장');
+  save.type = 'submit';
+  const remove = element('button','','삭제');
+  remove.type = 'button';
+  remove.onclick = () => {
+    const updated = {...events};
+    delete updated[dateKey(selected)];
+    if (saveRoster(names,trips,status,modelAssignments,dayStaff.map(name => ({name,color:staffColors[name] || 'default'})),updated)) byId('eventDialog').close();
+  };
+  const close = element('button','','닫기');
+  close.type = 'button';
+  close.onclick = () => byId('eventDialog').close();
+  const actions = element('div','actions dialog-controls');
+  actions.append(close,save,remove);
+  form.append(actions,label,status);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if ([...text].length > 8 || /[\r\n]/.test(text)) {
+      status.textContent = '이벤트는 8글자까지 입력해 주세요.';
+      return;
+    }
+    const updated = {...events};
+    if (text) updated[dateKey(selected)] = text;
+    else delete updated[dateKey(selected)];
+    if (saveRoster(names,trips,status,modelAssignments,dayStaff.map(name => ({name,color:staffColors[name] || 'default'})),updated)) byId('eventDialog').close();
+  };
+  return form;
+}
+function labelDate() { return label(selected); }
+let planDraft = [];
+let plannerMessage = '';
+let plannerForm = {start:'',cycles:'3',normalSize:'4'};
+function allStaff() {
+  return [...names,dayStaff].flatMap((roster,team) =>
+    roster.flatMap((name,slot) => name ? [{team,slot,name}] : []));
+}
+function memberKey(person) { return person.team+'-'+person.name; }
+function addDays(day,count) {
+  const date = new Date(day+'T00:00:00Z');
+  date.setUTCDate(date.getUTCDate()+count);
+  return dateKey(date);
+}
+function nextMonday(day) {
+  const weekday = new Date(day+'T00:00:00Z').getUTCDay();
+  return addDays(day,weekday === 1 ? 7 : (8-weekday)%7);
+}
+function latestTripEnd() { return trips.reduce((last,trip) => trip.end > last ? trip.end : last,''); }
+function nextPlanStart() {
+  const last = latestTripEnd();
+  return last ? nextMonday(last) : nextMonday(dateKey(localToday()));
+}
+function nonWorking(day) {
+  const date = new Date(day+'T00:00:00Z');
+  if (!specialHolidays[date.getUTCFullYear()]) throw new Error('공휴일 확인이 가능한 2026~2027년 안에서 계획을 세워 주세요.');
+  return [0,6].includes(date.getUTCDay()) || Boolean(holidayFor(date));
+}
+function cycleDates(monday) {
+  let start = monday;
+  while (nonWorking(start)) start = addDays(start,1);
+  let end = addDays(monday,24);
+  while (nonWorking(end) || nonWorking(addDays(end,1))) end = addDays(end,-1);
+  if (end <= start) throw new Error('출발일과 복귀일을 확인해 주세요.');
+  return {start,end,nominalStart:monday,nominalEnd:addDays(monday,24)};
+}
+function overlaps(first,second) { return first.start <= second.end && second.start <= first.end; }
+function personStats(person,history,before) {
+  const intervals = history.filter(trip =>
+    memberKey(trip) === memberKey(person) && trip.start < before)
+    .map(trip => ({start:trip.start,end:trip.end})).sort((a,b) => a.start.localeCompare(b.start));
+  const merged = [];
+  for (const interval of intervals) {
+    const previous = merged.at(-1);
+    if (previous && interval.start <= previous.end) previous.end = interval.end > previous.end ? interval.end : previous.end;
+    else merged.push({...interval});
+  }
+  return {
+    count:merged.length,
+    last:merged.at(-1)?.end || '',
+    days:merged.reduce((sum,trip) => sum+(Date.parse(trip.end)-Date.parse(trip.start))/dayMs+1,0)
+  };
+}
+function eligible(person,dates,history) {
+  return !restrictions.some(record => memberKey(record) === memberKey(person) &&
+      (!record.start || overlaps(record,dates))) &&
+    !history.some(trip => memberKey(trip) === memberKey(person) && overlaps(trip,dates));
+}
+function rankedPeople(people,history,before) {
+  return people.map(person => ({...person,stats:personStats(person,history,before)}))
+    .sort((a,b) => a.stats.count-b.stats.count || a.stats.last.localeCompare(b.stats.last) ||
+      a.stats.days-b.stats.days || a.team-b.team || a.slot-b.slot);
+}
+function recommendCycle(dates,size,history) {
+  const available = rankedPeople(allStaff().filter(person => eligible(person,dates,history)),history,dates.start);
+  const blues = available.filter(person => person.team === dayTeam && staffColors[person.name] === 'blue');
+  const greens = available.filter(person => person.team === dayTeam && staffColors[person.name] === 'green');
+  const blue = blues.find(person => person.name === '곽경호' || greens.length);
+  if (!blue) throw new Error(dates.start+' 출발 차수에 배치할 파란색·초록색 인원이 부족합니다.');
+  const selected = [blue];
+  if (blue.name !== '곽경호') selected.push(greens[0]);
+  for (const person of available.filter(person => person.team < dayTeam)) {
+    if (selected.length === size) break;
+    if (!selected.some(other => other.team === person.team)) selected.push(person);
+  }
+  if (selected.length !== size || !selected.some(person => person.team < dayTeam)) {
+    throw new Error(dates.start+' 출발 차수에 서로 다른 교대조 인원이 부족합니다. 출장 불가 명단을 확인해 주세요.');
+  }
+  return selected;
+}
+function generatePlan(start,count,normalSize) {
+  if (!validEventDate(start) || new Date(start+'T00:00:00Z').getUTCDay() !== 1) {
+    throw new Error('계획 기준 출발일은 월요일을 선택해 주세요.');
+  }
+  if (latestTripEnd() && start <= latestTripEnd()) throw new Error('현재 등록된 마지막 출장 종료일 이후를 선택해 주세요.');
+  if (!Number.isInteger(count) || count < 1 || count > 12) throw new Error('추천 차수는 1~12 사이로 입력해 주세요.');
+  if (![3,4].includes(normalSize)) throw new Error('평시 인원은 3명 또는 4명으로 선택해 주세요.');
+  const history = [...trips];
+  const result = [];
+  let monday = start;
+  for (let index=0;index<count;index++) {
+    const dates = cycleDates(monday);
+    const month = new Date(dates.start+'T00:00:00Z').getUTCMonth()+1;
+    const size = month >= 6 && month <= 10 ? 5 : normalSize;
+    const members = recommendCycle(dates,size,history);
+    result.push({...dates,members,size});
+    history.push(...members.map(({team,slot,name}) => ({team,slot,name,start:dates.start,end:dates.end})));
+    monday = nextMonday(dates.end);
+  }
+  return result;
+}
+function planningLabel(text,input) {
+  const label = element('label','',text);
+  label.append(input);
+  return label;
+}
+function planningInput(type,value) {
+  const input = element('input','form-field');
+  input.type = type;
+  input.value = value;
+  return input;
+}
+function saveRestrictions(updated,status) {
+  planDraft = [];
+  plannerMessage = '';
+  return saveRoster(names,trips,status,modelAssignments,
+    dayStaff.map(name => ({name,color:staffColors[name] || 'default'})),events,updated);
+}
+function restrictionEditor() {
+  const section = element('section','planning-section');
+  section.append(element('h2','','출장 불가 명단'));
+  section.append(element('p','hint','상시 불가 또는 특정 기간을 등록하면 추천에서 제외됩니다.'));
+  const form = element('form','');
+  const fields = element('div','planning-fields');
+  const member = element('select','form-field');
+  for (const person of allStaff()) {
+    const option = element('option','',teamLabel(person.team)+' · '+person.name);
+    option.value = memberKey(person);
+    member.append(option);
+  }
+  const permanent = element('input','');
+  permanent.type = 'checkbox';
+  permanent.checked = true;
+  const permanentLabel = element('label','','상시 불가 ');
+  permanentLabel.append(permanent);
+  const start = planningInput('date',dateKey(selected));
+  const end = planningInput('date',dateKey(selected));
+  start.disabled = end.disabled = true;
+  permanent.onchange = () => {
+    start.disabled = end.disabled = permanent.checked;
+    start.required = end.required = !permanent.checked;
+  };
+  fields.append(planningLabel('대상자',member),permanentLabel,
+    planningLabel('시작일',start),planningLabel('종료일',end));
+  const status = element('p','hint');
+  status.setAttribute('role','status');
+  const add = element('button','primary','불가 명단 추가');
+  add.type = 'submit';
+  form.append(fields,add,status);
+  form.onsubmit = event => {
+    event.preventDefault();
+    const person = allStaff().find(p => memberKey(p) === member.value);
+    if (!person) { status.textContent = '대상자를 선택해 주세요.'; return; }
+    const record = {team:person.team,name:person.name,start:'',end:''};
+    if (!permanent.checked) {
+      if (!validEventDate(start.value) || !validEventDate(end.value) || start.value > end.value) {
+        status.textContent = '출장 불가 기간을 확인해 주세요.';
+        return;
+      }
+      record.start = start.value;
+      record.end = end.value;
+    }
+    if (restrictions.some(r => memberKey(r) === memberKey(record) && r.start === record.start && r.end === record.end)) {
+      status.textContent = '이미 등록된 출장 불가 조건입니다.';
+      return;
+    }
+    saveRestrictions([...restrictions,record],status);
+  };
+  section.append(form);
+  restrictions.forEach((record,index) => {
+    const row = element('div','row trip-entry');
+    row.append(element('span','',teamLabel(record.team)+' · '+record.name+' · '+
+      (record.start ? record.start+' ~ '+record.end : '상시 불가')));
+    const remove = element('button','','삭제');
+    remove.type = 'button';
+    remove.setAttribute('aria-label',record.name+' 출장 불가 삭제');
+    remove.onclick = () => saveRestrictions(restrictions.filter((_,i) => i !== index),status);
+    row.append(remove);
+    section.append(row);
+  });
+  return section;
+}
+function renderPlanning() {
+  const panel = byId('planPanel');
+  panel.replaceChildren(element('h2','','출장계획수립'));
+  const last = latestTripEnd();
+  if (!plannerForm.start) plannerForm.start = nextPlanStart();
+  panel.append(element('p','',last ? '등록된 마지막 출장 종료일 · '+last : '등록된 출장 일정이 없습니다.'));
+  panel.append(element('p','hint','월요일 출발, 4주째 목요일 밤 복귀편을 기준으로 계산합니다. 복귀편 날짜와 다음 날이 평일이 되도록 복귀를 앞당깁니다. 출발 월요일이 공휴일이면 해당 주 첫 평일로 조정합니다.'));
+  const form = element('form','');
+  const fields = element('div','planning-fields');
+  const start = planningInput('date',plannerForm.start);
+  const count = planningInput('number',plannerForm.cycles);
+  count.min = 1; count.max = 12;
+  const normal = element('select','form-field');
+  for (const number of [3,4]) {
+    const option = element('option','',number+'명');
+    option.value = String(number);
+    normal.append(option);
+  }
+  normal.value = plannerForm.normalSize;
+  fields.append(planningLabel('기준 출발일 (월요일)',start),planningLabel('추천 차수',count),
+    planningLabel('평시 전체 인원',normal));
+  const recommend = element('button','primary','추천 명단 만들기');
+  recommend.type = 'submit';
+  const status = element('p','hint',plannerMessage);
+  status.setAttribute('role','status');
+  form.append(fields,recommend,status);
+  form.onsubmit = event => {
+    event.preventDefault();
+    plannerForm = {start:start.value,cycles:count.value,normalSize:normal.value};
+    try {
+      planDraft = generatePlan(start.value,Number(count.value),Number(normal.value));
+      plannerMessage = '';
+    } catch (error) {
+      planDraft = [];
+      plannerMessage = error.message;
+    }
+    renderPlanning();
+  };
+  panel.append(form);
+  panel.append(element('p','hint','6~10월 출발은 전체 5명입니다. 서로 다른 교대조에서 한 명씩, 단부제 파란색 한 명을 추천합니다. 파란색 담당자가 곽경호가 아니면 초록색 한 명도 포함합니다.'));
+  panel.append(element('p','hint','등록된 출장 횟수가 적고 최근 복귀일이 오래된 사람을 우선합니다. 이전 출장 기록이 많을수록 추천이 정확해집니다. 추천 차수 사이에도 횟수를 누적해 계산합니다.'));
+  planDraft.forEach((cycle,index) => {
+    const section = element('section','planning-section');
+    section.append(element('h2','',(index+1)+'차 추천 · '+cycle.size+'명'));
+    section.append(element('p','',cycle.start+' 출발 ~ '+cycle.end+' 밤 복귀편'));
+    if (cycle.start !== cycle.nominalStart || cycle.end !== cycle.nominalEnd) {
+      section.append(element('p','hint','주말·공휴일을 피해 비행일을 조정했습니다.'));
+    }
+    const table = element('table','planning-table');
+    const head = element('tr','');
+    for (const title of ['소속','이름','이전 횟수','최근 복귀']) head.append(element('th','',title));
+    const thead = element('thead','');
+    thead.append(head); table.append(thead);
+    const body = element('tbody','');
+    for (const person of cycle.members) {
+      const row = element('tr','');
+      row.append(element('td','',teamLabel(person.team)),
+        element('td',person.team === dayTeam ? 'person-'+(staffColors[person.name] || 'default') : '',person.name),
+        element('td','',person.stats.count+'회'),element('td','',person.stats.last || '기록 없음'));
+      body.append(row);
+    }
+    table.append(body);
+    section.append(table);
+    panel.append(section);
+  });
+  if (planDraft.length) {
+    const commit = element('button','primary','추천 일정 등록');
+    commit.type = 'button';
+    commit.onclick = () => {
+      const reference = [...trips];
+      const added = [];
+      for (const cycle of planDraft) {
+        for (const person of cycle.members) {
+          const current = allStaff().find(p => memberKey(p) === memberKey(person));
+          if (!current || !eligible(current,cycle,reference)) {
+            status.textContent = '명단이나 출장 불가 조건이 변경되었습니다. 추천을 다시 생성해 주세요.';
+            return;
+          }
+          const record = {...current,start:cycle.start,end:cycle.end};
+          added.push(record); reference.push(record);
+        }
+      }
+      const oldDraft = planDraft;
+      const oldStart = plannerForm.start;
+      planDraft = [];
+      plannerForm.start = nextMonday(oldDraft.at(-1).end);
+      plannerMessage = oldDraft.length+'차수의 출장 일정을 등록했습니다. 출장 일정 달력에서 확인하세요.';
+      if (!saveRoster(names,[...trips,...added],status)) {
+        planDraft = oldDraft; plannerForm.start = oldStart; plannerMessage = '';
+      }
+    };
+    panel.append(commit);
+  }
+  panel.append(restrictionEditor());
+}
+
+byId('planMode').onclick = () => { planning = true; render(); };
+function render() {
+  byId('planMode').setAttribute('aria-pressed',String(planning));
+  byId('planPanel').hidden = !planning;
+  document.querySelector('.layout').hidden = planning;
+  document.querySelector('.calendar-controls').hidden = planning;
+  byId('shiftMode').setAttribute('aria-pressed',String(!planning && !tripMode));
+  byId('tripMode').setAttribute('aria-pressed',String(!planning && tripMode));
+  document.body.classList.toggle('trip-calendar',tripMode);
+  byId('filters').hidden = tripMode;
+  if (planning) { renderPlanning(); return; }
+  byId('month').textContent = year + '년 ' + (month+1) + '월';
+  const visible = filter < 0 ? teams.map((_,index) => index) : [filter];
+  const first = dateAt(year,month,1);
+  const length = dateAt(year,month+1,0).getUTCDate();
+  const count = Math.ceil((first.getUTCDay()+length)/7)*7;
+  const grid = byId('grid');
+  grid.replaceChildren();
+  for (let index=0; index<count; index++) {
+    const date = dateAt(year,month,1-first.getUTCDay()+index);
+    const cell = element('button',date.getUTCMonth() === month ? 'day' : 'day out');
+    cell.setAttribute('aria-pressed',String(+selected === +date));
+    if (tripMode) {
+      const holiday = holidayFor(date);
+      const red = holiday || [0,6].includes(date.getUTCDay());
+      cell.append(dateHeading(date,red));
+      const people = travelersOn(date);
+      const visiblePeople = people.slice(0,6);
+      for (const person of visiblePeople) cell.append(element('span',travelerClass(person),person.name));
+      const extra = people.length - visiblePeople.length;
+      if (extra) cell.append(element('span','trip-extra','외 '+extra+'명'));
+      cell.setAttribute('aria-label',[label(date),holiday,...people.map(p=>p.name)].filter(Boolean).join(', '));
+    } else {
+      cell.setAttribute('aria-label',label(date) + ', ' + visible.map(i => teams[i]+'조 '+shiftFor(date,i)[0]).join(', '));
+      cell.append(dateHeading(date));
+      for (const i of visible) {
+        const [shift,color] = shiftFor(date,i);
+        const tag = element('span','tag '+color);
+        tag.append(element('span','',teams[i]+'조'),document.createTextNode(' '),element('span','',shift));
+        cell.append(tag);
+      }
+    }
+    cell.onclick = () => {
+      selected = date;
+      year = date.getUTCFullYear();
+      month = date.getUTCMonth();
+      render();
+      grid.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
+      byId('eventDialog').replaceChildren(eventForm());
+      byId('eventDialog').showModal();
+    };
+    grid.append(cell);
+  }
+  const detail = byId('detail');
+  if (tripMode) {
+    detail.replaceChildren(element('h2','',label(selected)+' 출장 일정'));
+    if (!specialHolidays[year]) detail.append(element('p','hint','이 연도는 주말만 표시합니다.'));
+    const people = travelersOn(selected);
+    for (const person of people) detail.append(element('div','row '+travelerClass(person),teamLabel(person.team)+' · '+person.name));
+    if (!people.length) detail.append(element('p','hint','등록된 출장자가 없습니다.'));
+    return;
+  }
+  detail.replaceChildren(element('h2','',label(selected)+' 근무 배치'));
+  for (const i of visible) {
+    const [full,color] = shiftFor(selected,i);
+    const members = teamOnDate(i,selected).sort((a,b) => modelPriority(a)-modelPriority(b));
+    const away = members.filter(member => member.away);
+    const available = members.filter(member => !member.away);
+    const row = element('div','row');
+    row.append(element('span','tag '+color,teams[i]+'조 · '+full));
+    if (away.length) {
+      const labels = element('div','team-names');
+      for (const member of away) labels.append(element('span','member-away',member.name+' 출장'));
+      row.append(labels);
+    }
+    if (available.length) {
+      const labels = element('div','team-names');
+      for (const member of available) {
+        const label = member.model ? member.name+' · '+member.model : member.name;
+        labels.append(element('span','model-chip '+(models[member.model] || ''),label));
+      }
+      row.append(labels);
+    } else {
+      row.append(element('p','',away.length ? '전원 출장' : '등록된 이름 없음'));
+    }
+    detail.append(row);
+  }
+  const daySection = element('section','row');
+  daySection.append(element('span','tag work','단부제'));
+  const awaySlots = new Set(travelersOn(selected)
+    .filter(person => person.team === dayTeam).map(person => person.slot));
+  for (const color of ['red','blue','default','green']) {
+    const group = element('div','team-names');
+    dayStaff.forEach((name,slot) => {
+      if ((staffColors[name] || 'default') !== color) return;
+      const away = awaySlots.has(slot);
+      group.append(element('span',away ? 'member-away' : 'model-chip person-'+color,away ? name+' 출장' : name));
+    });
+    daySection.append(group);
+  }
+  detail.append(daySection);
+}
+for (let i=-1;i<teams.length;i++) {
+  const button = element('button','',i === -1 ? '전체' : teams[i]+'조');
+  button.setAttribute('aria-pressed',String(i === filter));
+  button.onclick = () => {
+    filter = i;
+    for (const other of byId('filters').children) other.setAttribute('aria-pressed',String(other === button));
+    render();
+  };
+  byId('filters').append(button);
+}
+function move(delta) {
+  const target = dateAt(year,month+delta,1);
+  year=target.getUTCFullYear();
+  month=target.getUTCMonth();
+  selected=dateAt(year,month,Math.min(selected.getUTCDate(),dateAt(year,month+1,0).getUTCDate()));
+  render();
+}
+byId('prev').onclick=()=>move(-1);
+byId('next').onclick=()=>move(1);
+byId('today').onclick=()=>{
+  selected=localToday();
+  year=selected.getUTCFullYear();
+  month=selected.getUTCMonth();
+  render();
+};
+const editor=byId('editor');
+let draftTeams = [];
+function renderTeamFields() {
+  byId('fields').replaceChildren();
+  draftTeams.forEach((members,team) => {
+    const group = element('fieldset','');
+    group.append(element('legend','',teams[team]+'조'));
+    for (const person of members) {
+      const row = element('div','day-edit-row');
+      const input = element('input','form-field');
+      input.value = person.name;
+      input.setAttribute('aria-label',teams[team]+'조 이름');
+      input.oninput = () => person.name = input.value;
+      const remove = element('button','','삭제');
+      remove.type = 'button';
+      remove.setAttribute('aria-label',(person.name || teams[team]+'조 빈칸')+' 삭제');
+      remove.onclick = () => {
+        draftTeams[team] = members.filter(p => p !== person);
+        renderTeamFields();
+      };
+      row.append(input,remove);
+      group.append(row);
+    }
+    const add = element('button','','추가');
+    add.type = 'button';
+    add.setAttribute('aria-label',teams[team]+'조 인원 추가');
+    add.onclick = () => {
+      members.push({name:'',oldSlot:null});
+      renderTeamFields();
+    };
+    group.append(add);
+    byId('fields').append(group);
+  });
+}
+let draftPeople = [];
+function renderDayFields() {
+  const container = byId('dayFields');
+  container.replaceChildren();
+  for (const [color,title] of [['red','빨간색'],['blue','파란색'],['default','검정색'],['green','초록색']]) {
+    const group = element('fieldset','');
+    group.append(element('legend','person-'+color,title));
+    for (const person of draftPeople.filter(p => p.color === color)) {
+      const row = element('div','day-edit-row');
+      const input = element('input','form-field person-'+color);
+      input.value = person.name;
+      input.setAttribute('aria-label',title+' 이름');
+      input.oninput = () => person.name = input.value;
+      const remove = element('button','','삭제');
+      remove.type = 'button';
+      remove.setAttribute('aria-label',(person.name || title+' 빈칸')+' 삭제');
+      remove.onclick = () => {
+        draftPeople = draftPeople.filter(p => p !== person);
+        renderDayFields();
+      };
+      row.append(input,remove);
+      group.append(row);
+    }
+    const add = element('button','','추가');
+    add.type = 'button';
+    add.setAttribute('aria-label',title+' 인원 추가');
+    add.onclick = () => {
+      draftPeople.push({name:'',color,oldSlot:null});
+      renderDayFields();
+      group.scrollIntoView?.({block:'nearest'});
+    };
+    group.append(add);
+    container.append(group);
+  }
+}
+byId('edit').onclick = () => {
+  draftPeople = dayStaff.map((name,oldSlot) => ({name,color:staffColors[name] || 'default',oldSlot}));
+  renderDayFields();
+  draftTeams = names.map(members => members.map((name,oldSlot) => ({name,oldSlot})));
+  renderTeamFields();
+  byId('saveStatus').textContent = '';
+  editor.showModal();
+};
+byId('cancel').onclick = () => editor.close();
+byId('roster').onsubmit = event => {
+  event.preventDefault();
+  const teamPeople = draftTeams.map(members =>
+    members.map(p => ({...p,name:p.name.trim()})).filter(p => p.name));
+  if (teamPeople.some(members => new Set(members.map(p => p.name)).size !== members.length)) {
+    byId('saveStatus').textContent = '같은 조의 이름이 중복됩니다. 이름을 구분해 주세요.';
+    return;
+  }
+  const updated = teamPeople.map(members => members.map(p => p.name));
+  const people = draftPeople.map(p => ({...p,name:p.name.trim()})).filter(p => p.name);
+  if (new Set(people.map(p => p.name)).size !== people.length) {
+    byId('saveStatus').textContent = '단부제 이름이 중복됩니다. 이름을 구분해 주세요.';
+    return;
+  }
+  const updatedTrips = trips.flatMap(trip => {
+    if (trip.team !== dayTeam) {
+      const slot = teamPeople[trip.team].findIndex(p => p.oldSlot === trip.slot);
+      return slot < 0 ? [] : [{...trip,slot,name:teamPeople[trip.team][slot].name}];
+    }
+    const slot = people.findIndex(p => p.oldSlot === trip.slot);
+    return slot < 0 ? [] : [{...trip,slot,name:people[slot].name}];
+  });
+  const updatedModels = modelAssignments.flatMap(record => {
+    const slot = teamPeople[record.team].findIndex(p => p.oldSlot === record.slot);
+    return slot < 0 ? [] : [{...record,slot,name:teamPeople[record.team][slot].name}];
+  });
+  const updatedRestrictions = restrictions.flatMap(record => {
+    const oldRoster = record.team === dayTeam ? dayStaff : names[record.team];
+    const oldSlot = oldRoster.indexOf(record.name);
+    const newMembers = record.team === dayTeam ? people : teamPeople[record.team];
+    const person = newMembers.find(p => p.oldSlot === oldSlot);
+    return person ? [{...record,name:person.name}] : [];
+  });
+  if (saveRoster(updated, updatedTrips, byId('saveStatus'), updatedModels, people.map(({name,color}) => ({name,color})), events, updatedRestrictions)) editor.close();
+};
+const tripEditor = byId('tripEditor');
+const tripMembers = byId('tripMembers');
+const tripStart = byId('tripStart');
+const tripEnd = byId('tripEnd');
+const tripStatus = byId('tripStatus');
+const selectedMembers = new Map();
+function renderTripList() {
+  const list = byId('tripList');
+  list.replaceChildren();
+  trips.forEach((trip, index) => {
+    const row = element('div','row trip-entry');
+    const remove = element('button','','삭제');
+    remove.type = 'button';
+    remove.setAttribute('aria-label',trip.name+' '+trip.start+' 출장 삭제');
+    remove.onclick = () => {
+      const updated = trips.filter((_, i) => i !== index);
+      if (saveRoster(names, updated, tripStatus)) {
+        tripStatus.textContent = '출장을 삭제했습니다.';
+        renderTripList();
+      }
+    };
+    row.append(element('span','',teamLabel(trip.team)+' · '+trip.name+' · '+trip.start+' ~ '+trip.end),remove);
+    list.append(row);
+  });
+}
+byId('trips').onclick = () => {
+  selectedMembers.clear();
+  tripMembers.replaceChildren();
+  [...names,dayStaff].forEach((roster, team) => {
+    const group = element('fieldset','');
+    const buttons = element('div','trip-member-group');
+    group.append(element('legend','',teamLabel(team)),buttons);
+    roster.forEach((name, slot) => {
+      if (!name) return;
+      const key = team+'-'+slot;
+      const button = element('button','',name);
+      button.type = 'button';
+      button.setAttribute('aria-pressed','false');
+      button.onclick = () => {
+        if (selectedMembers.has(key)) selectedMembers.delete(key);
+        else selectedMembers.set(key,{team, slot, name});
+        button.setAttribute('aria-pressed',String(selectedMembers.has(key)));
+        byId('addTrip').disabled = !selectedMembers.size;
+      };
+      buttons.append(button);
+    });
+    if (buttons.children.length) tripMembers.append(group);
+  });
+  byId('addTrip').disabled = true;
+  tripStatus.textContent = '';
+  tripStart.value = dateKey(selected);
+  tripEnd.value = tripStart.value;
+  tripEnd.min = tripStart.value;
+  renderTripList();
+  tripEditor.showModal();
+};
+tripStart.onchange = () => {
+  tripEnd.min = tripStart.value;
+  if (tripEnd.value < tripStart.value) tripEnd.value = tripStart.value;
+};
+byId('closeTrips').onclick = () => tripEditor.close();
+byId('tripForm').onsubmit = event => {
+  event.preventDefault();
+  if (!selectedMembers.size || !tripStart.value || !tripEnd.value || tripEnd.value < tripStart.value) return;
+  const added = [...selectedMembers.values()].map(member => ({...member, start:tripStart.value, end:tripEnd.value}));
+  if (saveRoster(names, [...trips, ...added], tripStatus)) {
+    selectedMembers.clear();
+    for (const button of tripMembers.querySelectorAll('button')) button.setAttribute('aria-pressed','false');
+    byId('addTrip').disabled = true;
+    tripStatus.textContent = '출장 '+added.length+'명을 등록했습니다.';
+    renderTripList();
+  }
+};
+const modelEditor = byId('modelEditor');
+const modelStatus = byId('modelStatus');
+const modelSelected = new Map();
+for (const model of Object.keys(models)) {
+  const label = element('label',models[model] || '');
+  const radio = element('input','');
+  radio.type = 'radio';
+  radio.name = 'model';
+  radio.value = model;
+  radio.required = true;
+  label.append(radio,document.createTextNode(' '+model));
+  byId('modelOptions').append(label);
+}
+function refreshModelMembers() {
+  modelSelected.clear();
+  byId('saveModel').disabled = true;
+  const list = byId('modelMembers');
+  list.replaceChildren();
+  teams.forEach((team,index) => {
+    const group = element('fieldset','');
+    const buttons = element('div','trip-member-group');
+    group.append(element('legend','',team+'조'),buttons);
+    names[index].forEach((name,slot) => {
+      if (!name) return;
+      const model = modelAssignments.findLast(record => record.team === index &&
+        record.slot === slot && record.name === name)?.model || '기타';
+      const key = index+'-'+slot;
+      const button = element('button',models[model] || '',name+' · '+model);
+      button.type = 'button';
+      button.setAttribute('aria-pressed','false');
+      button.onclick = () => {
+        if (modelSelected.has(key)) modelSelected.delete(key);
+        else modelSelected.set(key,{team:index,slot,name});
+        button.setAttribute('aria-pressed',String(modelSelected.has(key)));
+        byId('saveModel').disabled = !modelSelected.size;
+      };
+      buttons.append(button);
+    });
+    if (buttons.children.length) list.append(group);
+  });
+}
+byId('models').onclick = () => {
+  byId('modelForm').reset();
+  modelStatus.textContent = '';
+  refreshModelMembers();
+  modelEditor.showModal();
+};
+byId('closeModels').onclick = () => modelEditor.close();
+byId('modelForm').onsubmit = event => {
+  event.preventDefault();
+  const model = new FormData(event.currentTarget).get('model');
+  if (!Object.hasOwn(models,model) || !modelSelected.size) return;
+  const added = [...modelSelected.values()].map(member => ({...member, model}));
+  const remaining = modelAssignments.filter(record =>
+    !modelSelected.has(record.team+'-'+record.slot));
+  if (saveRoster(names,trips,modelStatus,[...remaining,...added])) {
+    refreshModelMembers();
+    modelStatus.textContent = added.length+'명의 담당 모델을 저장했습니다.';
+  }
+};
+function exportData() {
+  const roster = names.map((members,team) => ({
+    조:teams[team]+'조',
+    명단:members.map((name,slot) => {
+      if (!name) return null;
+      const record = modelAssignments.findLast(r => r.team === team && r.slot === slot && r.name === name);
+      return {이름:name,담당모델:record?.model || '기타'};
+    })
+  }));
+  return JSON.stringify({형식:'5조3교대-v1',조별배치:roster,단부제:dayStaff.map(이름=>({이름,글자색:staffColors[이름] === "default" ? "black" : staffColors[이름] || "black"})),출장:trips.map(t => ({
+    조:teamLabel(t.team),칸:t.slot+1,이름:t.name,시작일:t.start,종료일:t.end
+  })),이벤트:events,출장불가:restrictions.map(r => ({조:teamLabel(r.team),이름:r.name,시작일:r.start,종료일:r.end}))},null,2);
+}
+async function copyData(data) {
+  try {
+    await navigator.clipboard.writeText(data);
+    byId('copyStatus').textContent = '복사했습니다. 받은 사람은 붙이기에서 적용하세요.';
+  } catch {
+    byId('copyStatus').textContent = '';
+    byId('rawText').value = data;
+    byId('rawDialog').showModal();
+    byId('rawText').focus();
+    byId('rawText').select();
+  }
+}
+byId('copyRaw').onclick = () => copyData(exportData());
+byId('shareRaw').onclick = async () => {
+  const text = exportData();
+  if (!navigator.share) {
+    await copyData(text);
+    return;
+  }
+  try {
+    await navigator.share({title:'부서 근무표 데이터',text});
+    byId('copyStatus').textContent = '공유 창을 닫았습니다.';
+  } catch (error) {
+    if (error.name !== 'AbortError') await copyData(text);
+  }
+};
+function importData(text) {
+  const raw = text.trim().replace(/^```(?:json)?\s*/i,'').replace(/```$/,'').trim();
+  const data = JSON.parse(raw);
+  const check = (valid,message) => { if (!valid) throw new Error(message); };
+  const validName = name => typeof name === 'string' && name.trim().length > 0;
+  check(data?.형식 === '5조3교대-v1','지원하는 근무표 데이터 형식이 아닙니다.');
+  check(Array.isArray(data.조별배치) && data.조별배치.length === teams.length,'A~E조 명단을 모두 포함해야 합니다.');
+  const roster = teams.map(team => {
+    const entries = data.조별배치.filter(entry => entry?.조 === team+'조');
+    check(entries.length === 1 && Array.isArray(entries[0].명단),team+'조 명단을 확인해 주세요.');
+    const members = entries[0].명단;
+    check(members.every(p => p === null || (validName(p?.이름) && Object.hasOwn(models,p.담당모델))),team+'조 이름과 모델을 확인해 주세요.');
+    check(new Set(members.filter(Boolean).map(p => p.이름.trim())).size === members.filter(Boolean).length,team+'조 이름이 중복됩니다.');
+    return members;
+  });
+  const updatedNames = roster.map(members => members.map(p => p?.이름.trim() || ''));
+  const updatedModels = roster.flatMap((members,team) => members.flatMap((p,slot) =>
+    p ? [{team,slot,name:p.이름.trim(),model:p.담당모델}] : []));
+  check(Array.isArray(data.단부제),'단부제 명단을 확인해 주세요.');
+  const colors = {red:'red',blue:'blue',green:'green',black:'default',default:'default'};
+  check(data.단부제.every(p => validName(p?.이름) && Object.hasOwn(colors,p.글자색)),'단부제 이름과 색상을 확인해 주세요.');
+  const people = data.단부제.map(p => ({name:p.이름.trim(),color:colors[p.글자색]}));
+  check(new Set(people.map(p => p.name)).size === people.length,'단부제 이름이 중복됩니다.');
+  check(Array.isArray(data.출장),'출장 목록을 확인해 주세요.');
+  const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+    !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
+  const updatedTrips = data.출장.map(trip => {
+    const team = trip?.조 === '단부제' ? dayTeam : teams.findIndex(t => t+'조' === trip?.조);
+    check(team >= 0 && Number.isInteger(trip.칸) && trip.칸 > 0,'출장자의 조와 칸을 확인해 주세요.');
+    const slot = trip.칸-1;
+    const name = team === dayTeam ? people[slot]?.name : updatedNames[team][slot];
+    check(validName(trip.이름) && name && name === trip.이름.trim(),'출장자 이름이 해당 명단의 칸과 일치하지 않습니다.');
+    check(validDate(trip.시작일) && validDate(trip.종료일) && trip.시작일 <= trip.종료일,'출장 날짜를 확인해 주세요.');
+    return {team,slot,name,start:trip.시작일,end:trip.종료일};
+  });
+  const updatedEvents = data.이벤트 ?? {};
+  check(typeof updatedEvents === 'object' && !Array.isArray(updatedEvents) && updatedEvents !== null,'이벤트 데이터를 확인해 주세요.');
+  check(Object.entries(updatedEvents).every(([date,text]) => validEventDate(date) && typeof text === 'string' && [...text].length <= 8),'이벤트 날짜와 8글자 제한을 확인해 주세요.');
+  let updatedRestrictions = restrictions;
+  if (data.출장불가 !== undefined) {
+    check(Array.isArray(data.출장불가),'출장 불가 명단을 확인해 주세요.');
+    updatedRestrictions = data.출장불가.map(record => {
+      const team = record?.조 === '단부제' ? dayTeam : teams.findIndex(t => t+'조' === record?.조);
+      const roster = team === dayTeam ? people.map(p => p.name) : updatedNames[team];
+      check(team >= 0 && roster?.includes(record.이름),'출장 불가 인원이 명단과 일치하지 않습니다.');
+      check((record.시작일 === '' && record.종료일 === '') ||
+        (validDate(record.시작일) && validDate(record.종료일) && record.시작일 <= record.종료일),'출장 불가 기간을 확인해 주세요.');
+      return {team,name:record.이름,start:record.시작일,end:record.종료일};
+    });
+  }
+  return {updatedNames,updatedModels,updatedTrips,people,updatedEvents,updatedRestrictions};
+}
+byId('pasteRaw').onclick = async () => {
+  byId('pasteText').value = '';
+  byId('pasteStatus').textContent = '';
+  byId('pasteDialog').showModal();
+  byId('pasteText').focus();
+  try {
+    byId('pasteText').value = await navigator.clipboard.readText();
+  } catch {}
+};
+byId('pasteForm').onsubmit = event => {
+  event.preventDefault();
+  try {
+    const {updatedNames,updatedModels,updatedTrips,people,updatedEvents,updatedRestrictions} = importData(byId('pasteText').value);
+    if (saveRoster(updatedNames,updatedTrips,byId('pasteStatus'),updatedModels,people,updatedEvents,updatedRestrictions)) {
+      byId('pasteDialog').close();
+      byId('copyStatus').textContent = '받은 데이터로 적용했습니다.';
+    }
+  } catch (error) {
+    byId('pasteStatus').textContent = error instanceof SyntaxError ?
+      '데이터를 읽을 수 없습니다. 받은 내용을 처음부터 끝까지 붙여넣어 주세요.' : error.message;
+  }
+};
+byId('closePaste').onclick = () => byId('pasteDialog').close();
+byId('closeRaw').onclick = () => byId('rawDialog').close();
+const controls = document.querySelector('.fixed-controls');
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.scrollPaddingTop = (controls.offsetHeight + 6)+'px';
+  }).observe(controls);
+}
+render();
+</script></body></html>
